@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados · OrientaUN</title>
+  <meta name="description" content="Resultados del test vocacional y del riesgo de deserción, con gráficas y recomendaciones personalizadas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Chart.js vía CDN: única dependencia externa, no requiere clave ni backend -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/logo.png" alt="Logo OrientaUN" />
+        <div class="brand-text">
+          <strong>OrientaUN</strong>
+          <span>Orientación vocacional UN</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú de navegación">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="test-vocacional.html">Test vocacional</a>
+        <a href="riesgo-desercion.html">Riesgo de deserción</a>
+        <a href="resultados.html" class="active">Resultados</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Paso 03 de 03</span>
+      <h1>Tu perfil de orientación</h1>
+      <p>Este es tu diagnóstico integral: área vocacional recomendada, nivel de riesgo de
+        deserción y recomendaciones personalizadas para tu siguiente paso.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+
+      <!-- Estado vacío: se muestra solo si falta el test o el formulario de riesgo -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <h2>Aún no tenemos suficiente información</h2>
+        <p id="emptyStateText">Completa el test vocacional y el formulario de riesgo de
+          deserción para ver tus resultados aquí.</p>
+        <div class="btn-row" style="justify-content:center;">
+          <a href="test-vocacional.html" class="btn btn-primary">Ir al test vocacional</a>
+          <a href="riesgo-desercion.html" class="btn btn-ghost">Ir al formulario de riesgo</a>
+        </div>
+      </div>
+
+      <!-- Contenido de resultados -->
+      <div id="resultsContent" style="display:none;">
+
+        <div class="results-grid">
+
+          <!-- Tarjeta: área vocacional recomendada -->
+          <div class="result-card">
+            <h3>🧭 Área vocacional recomendada</h3>
+            <span class="area-pill" id="areaPill">—</span>
+            <p style="margin-top:14px; color:var(--color-text-muted);" id="areaDescription">—</p>
+            <p style="margin-top:14px; font-size:0.88rem; color:var(--color-text-muted);">
+              Programas afines en la Universidad Nacional: <strong id="areaProgramas" style="color:var(--color-primary-dark);">—</strong>
+            </p>
+          </div>
+
+          <!-- Tarjeta: nivel de riesgo -->
+          <div class="result-card">
+            <h3>📊 Nivel de riesgo de deserción</h3>
+            <span class="risk-badge" id="riskBadge">—</span>
+            <div class="risk-score-track">
+              <div class="risk-score-fill" id="riskScoreFill" style="width:0%;"></div>
+            </div>
+            <p style="font-size:0.8rem; color:var(--color-text-muted);">
+              Puntaje de riesgo: <strong id="riskScoreText">0</strong> / 100
+            </p>
+
+            <div class="risk-meta">
+              <div><span>Promedio</span><strong id="metaPromedio">—</strong></div>
+              <div><span>Horas de estudio</span><strong id="metaHoras">—</strong></div>
+              <div><span>Satisfacción</span><strong id="metaSatisfaccion">—</strong></div>
+              <div><span>Materias perdidas</span><strong id="metaMaterias">—</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recomendaciones -->
+        <div class="result-card" style="margin-bottom:28px;">
+          <h3>💡 Recomendaciones personalizadas</h3>
+          <ul class="recommendation-list" id="recommendationList">
+            <!-- generado dinámicamente -->
+          </ul>
+        </div>
+
+        <!-- Gráficas -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Afinidad vocacional por área (%)</h3>
+            <canvas id="barChart" height="260"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Distribución de intereses</h3>
+            <canvas id="pieChart" height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center; margin-top:40px;">
+          <button class="btn btn-ghost" id="btnReset">↺ Reiniciar evaluación</button>
+          <a href="index.html" class="btn btn-secondary">Volver al inicio</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; margin-top:0;">
+      <span>© <span id="year"></span> OrientaUN — Proyecto académico sin fines comerciales.</span>
+      <span>Universidad Nacional de Colombia</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/resultados.js"></script>
+</body>
+</html>

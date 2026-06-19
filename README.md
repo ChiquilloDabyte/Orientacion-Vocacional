@@ -127,7 +127,7 @@ El puntaje final se clasifica así:
 - Proyecto desarrollado como prototipo funcional para investigación académica sobre deserción universitaria.
 - _Yadixon David Alfonso Chiquillo_
 
-## 📄 Licencia
+## Licencia
 
 Este proyecto se distribuye bajo la licencia **MIT**.
 

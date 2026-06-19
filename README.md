@@ -1,4 +1,4 @@
-# 🧭 OrientaUN
+# OrientaUN
 
 **Plataforma de orientación vocacional y estimación de riesgo de deserción para estudiantes universitarios.**
 
@@ -8,38 +8,39 @@ Prototipo funcional desarrollado en el marco de la investigación académica:
 
 ---
 
-## 📖 Descripción del proyecto
+## Descripción del proyecto
 
-OrientaUN es una aplicación web **100% front-end** (HTML, CSS y JavaScript puro) que permite a un estudiante:
+OrientaUN es una aplicación web que permite a un estudiante:
 
 1. Realizar un **test de orientación vocacional** de 15 preguntas.
 2. Diligenciar un **formulario académico** para estimar su **riesgo de deserción**.
 3. Obtener una página de **resultados** con su área vocacional recomendada, su nivel de riesgo y **recomendaciones personalizadas**, acompañadas de gráficas interactivas.
+4. Un bot que estará siempre disponible para ayudar al usuario con dudas respecto a su orientacion vocacional
 
-El proyecto **no utiliza bases de datos, servidores, APIs externas de pago ni autenticación**. Toda la lógica de captura, procesamiento y persistencia de datos ocurre en el navegador del usuario mediante **`localStorage`**, lo que permite ejecutarlo de forma completamente local.
+El proyecto **no utiliza bases de datos, ni servidores, y si utiliza APIs externas para utilizacion de un bot**. Sin embargo, permite ejecutarlo de forma completamente local.
 
-## 🎯 Objetivo
+## Objetivo
 
 Servir como **prototipo funcional de investigación** para evaluar si una herramienta de autoevaluación vocacional, combinada con una estimación temprana de riesgo académico, puede convertirse en una estrategia preventiva frente a la deserción estudiantil en la Universidad Nacional de Colombia.
 
-## ✨ Características
+## Características
 
-- ✅ Test vocacional de 15 preguntas (escala Likert 1–5), con 3 preguntas por cada una de las 5 áreas evaluadas: **Ingeniería, Ciencias, Salud, Administración y Artes**.
-- ✅ Barra de progreso y navegación entre preguntas (anterior / siguiente).
-- ✅ Formulario de riesgo de deserción con 5 variables académicas.
-- ✅ **Fórmula heurística** (no estadística ni de machine learning) implementada en JavaScript puro para clasificar el riesgo en **bajo / medio / alto**.
-- ✅ Página de resultados con:
+- Test vocacional de 15 preguntas (escala Likert 1–5), con 3 preguntas por cada una de las 5 áreas evaluadas: **Ingeniería, Ciencias, Salud, Administración y Artes**.
+- Barra de progreso y navegación entre preguntas (anterior / siguiente).
+- Formulario de riesgo de deserción con 5 variables académicas.
+- **Fórmula heurística** (no estadística ni de machine learning) implementada en JavaScript puro para clasificar el riesgo en **bajo / medio / alto**.
+- Página de resultados con:
   - Área vocacional recomendada y programas afines.
   - Nivel de riesgo de deserción con barra de puntaje.
   - Recomendaciones personalizadas según el riesgo y el área de mayor afinidad.
   - **Gráfico de barras** de afinidad vocacional por área.
   - **Gráfico circular (doughnut)** de distribución de intereses.
-- ✅ Persistencia de resultados en `localStorage` (sin backend).
-- ✅ Diseño propio inspirado en la identidad institucional de la Universidad Nacional de Colombia (vino tinto + oro académico).
-- ✅ Totalmente **responsive** (móvil, tablet y escritorio).
-- ✅ Código JavaScript modular y comentado, separado por responsabilidad: captura, procesamiento, visualización y navegación.
+- Persistencia de resultados en `localStorage` (sin backend).
+- Diseño propio inspirado en la identidad institucional de la Universidad Nacional de Colombia (vino tinto + oro académico).
+- Totalmente **responsive** (móvil, tablet y escritorio).
+- Código JavaScript modular y comentado, separado por responsabilidad: captura, procesamiento, visualización y navegación.
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías utilizadas
 
 | Tecnología | Uso |
 |---|---|
@@ -48,10 +49,11 @@ Servir como **prototipo funcional de investigación** para evaluar si una herram
 | **JavaScript (ES6+)** | Lógica del test, cálculo de riesgo, manejo de `localStorage` y manipulación del DOM |
 | **Chart.js** (CDN) | Visualización de gráficas de barras y circular en la página de resultados |
 | **Google Fonts** (CDN) | Tipografías Fraunces, Work Sans y JetBrains Mono |
+|**BotPress**| Chat Bot para mayor apoyo al usuario |
 
 > Las únicas dependencias externas son CDNs públicos y gratuitos (Chart.js y Google Fonts), que se descargan en el navegador del usuario. **No se requiere ninguna clave de API, registro ni pago.**
 
-## 📁 Estructura de carpetas
+## Estructura de carpetas
 
 ```
 OrientaUN/
@@ -75,7 +77,7 @@ OrientaUN/
 └── README.md
 ```
 
-## ▶️ Instrucciones de ejecución
+## Instrucciones de ejecución
 
 No se requiere instalación de dependencias ni servidor backend.
 
@@ -100,7 +102,7 @@ python3 -m http.server 8000
 
 También puedes usar la extensión **Live Server** de Visual Studio Code.
 
-## 🧮 Lógica de la fórmula de riesgo (resumen)
+## Lógica de la fórmula de riesgo (resumen)
 
 El riesgo se calcula como una suma ponderada de cinco factores normalizados (0–100):
 
@@ -114,28 +116,16 @@ El riesgo se calcula como una suma ponderada de cinco factores normalizados (0�
 
 El puntaje final se clasifica así:
 
-- **0–35** → Riesgo bajo 🟢
-- **36–65** → Riesgo medio 🟡
-- **66–100** → Riesgo alto 🔴
+- **0–35** → Riesgo bajo 
+- **36–65** → Riesgo medio 
+- **66–100** → Riesgo alto 
 
-> Esta heurística es ilustrativa y fue diseñada para fines de prototipado académico; no constituye un modelo predictivo validado estadísticamente.
+> Esta heurística es ilustrativa y fue diseñada para fines de prototipado académico; no constituye un modelo predictivo validado estadísticamente, para ello se incluye el ChatBot.
 
-## 🖼️ Capturas de ejemplo
-
-> _Espacio reservado para capturas de pantalla del proyecto en funcionamiento._
-
-| Página principal | Test vocacional |
-|---|---|
-| `![Inicio](docs/screenshot-inicio.png)` | `![Test](docs/screenshot-test.png)` |
-
-| Riesgo de deserción | Resultados |
-|---|---|
-| `![Riesgo](docs/screenshot-riesgo.png)` | `![Resultados](docs/screenshot-resultados.png)` |
-
-## 👥 Autores
+## Autores
 
 - Proyecto desarrollado como prototipo funcional para investigación académica sobre deserción universitaria.
-- _Agrega aquí los nombres de los integrantes del equipo de investigación._
+- _Yadixon David Alfonso Chiquillo_
 
 ## 📄 Licencia
 
